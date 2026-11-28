@@ -20,6 +20,24 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Pages and navigation
+
+The site uses the Next.js App Router. Its page routes are:
+
+- `/` — Home
+- `/government-schemes` — Government schemes
+- `/healthcare` — Healthcare
+- `/education-scholarships` — Education and scholarships
+- `/charitable-support` — Charitable support
+- `/isl-communication` — ISL communication assistant
+- `/about` — About SEZHIYAM AI
+- `/accessibility` — Accessibility
+
+The shared site shell provides navigation, the English/Tamil language selector
+and footer links across these routes. Service directories and AI assistance
+remain prototype features; consult the relevant page for availability and
+verification notes.
+
 ## Government source registry
 
 The canonical source list is in `src/lib/government-sources.ts`. It exports the

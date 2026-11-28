@@ -95,11 +95,11 @@ button {
 .header-inner {
   display: grid;
   width: min(100% - 3.5rem, 1320px);
-  min-height: 84px;
   margin-inline: auto;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 2rem;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.85rem;
 }
 
 .brand {
@@ -168,13 +168,20 @@ button {
 }
 
 .main-nav {
-  justify-content: center;
-  gap: clamp(1.05rem, 2.3vw, 2.3rem);
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-content: flex-start;
+  gap: 0.6rem 1.2rem;
+  flex-wrap: wrap;
+  padding: 0.3rem 0 0.15rem;
+  scrollbar-width: none;
 }
 
 .nav-link {
+  flex: 0 0 auto;
   color: var(--blue-chalk-muted);
   font-size: 0.83rem;
+  white-space: nowrap;
   transition: color 180ms ease;
 }
 
@@ -184,6 +191,8 @@ button {
 }
 
 .header-actions {
+  grid-column: 2;
+  grid-row: 1;
   justify-content: flex-end;
   gap: 1rem;
 }
@@ -694,6 +703,118 @@ button {
   color: var(--blue-chalk-muted);
   font-size: 0.98rem;
   line-height: 1.8;
+}
+
+.route-page-section {
+  min-height: 65vh;
+  background:
+    radial-gradient(ellipse at 86% 4%, rgb(128 92 255 / 13%), transparent 38%),
+    var(--violet-950);
+}
+
+.route-page-heading {
+  max-width: 760px;
+}
+
+.route-page-heading h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 620;
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.route-subheading {
+  margin-top: 3.5rem;
+}
+
+.route-subheading h2,
+.route-resources h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 620;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.route-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.6rem;
+}
+
+.route-card-grid .category-card h2 {
+  margin: 1.7rem 0 0.6rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.route-resources {
+  margin-top: 3.5rem;
+}
+
+.route-resource-list {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-resource {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid rgb(211 206 255 / 14%);
+  border-radius: 16px;
+  background: rgb(42 28 80 / 42%);
+  padding: 1rem 1.1rem;
+}
+
+.route-resource h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 620;
+}
+
+.route-resource p {
+  margin: 0.35rem 0 0;
+  color: var(--blue-chalk-muted);
+  font-size: 0.75rem;
+}
+
+.route-resource-status {
+  border: 1px solid rgb(211 206 255 / 24%);
+  border-radius: 999px;
+  padding: 0.35rem 0.6rem;
+  color: var(--blue-chalk);
+  font-size: 0.67rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.route-resource-status.is-verified {
+  border-color: rgb(228 255 85 / 35%);
+  color: var(--turbo-yellow);
+}
+
+.route-resource .text-link {
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+.route-page-note {
+  max-width: 760px;
+}
+
+.route-page-cta {
+  margin-top: 1.8rem;
 }
 
 .category-grid {
@@ -1535,24 +1656,6 @@ button {
 }
 
 @media (max-width: 1050px) {
-  .header-inner {
-    grid-template-columns: auto 1fr;
-    gap: 0.75rem 1.5rem;
-    padding-block: 0.85rem;
-  }
-
-  .main-nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-content: flex-start;
-    padding: 0.3rem 0 0.15rem;
-  }
-
-  .header-actions {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
   .hero-inner {
     grid-template-columns: minmax(0, 1fr) minmax(330px, 0.9fr);
     gap: 2rem;
@@ -1629,9 +1732,10 @@ button {
   }
 
   .main-nav {
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 0.6rem;
     overflow-x: auto;
+    flex-wrap: nowrap;
     scrollbar-width: none;
   }
 
@@ -1721,6 +1825,18 @@ button {
   .accessibility-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.4rem;
+  }
+
+  .route-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .route-resource {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .route-resource .text-link {
+    grid-column: 1 / -1;
   }
 
   .how-heading,
@@ -1874,6 +1990,23 @@ button {
 
   .category-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .route-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .route-resource {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .route-resource-status {
+    justify-self: start;
+  }
+
+  .route-resource .text-link {
+    grid-column: auto;
   }
 
   .category-card {

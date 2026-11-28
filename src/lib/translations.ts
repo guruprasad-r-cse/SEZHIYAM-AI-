@@ -156,7 +156,7 @@ export const translations: Record<Language, HomeCopy> = {
     mainNavigationLabel: "Main navigation",
     nav: {
       home: "Home",
-      about: "Our approach",
+      about: "About",
       services: "Services",
       accessibility: "Accessibility",
       signLanguage: "ISL Communication Assistant",
@@ -198,7 +198,7 @@ export const translations: Record<Language, HomeCopy> = {
             "Explore nearby hospitals and understand the care they provide.",
         },
         {
-          title: "Education",
+          title: "Education and scholarships",
           description:
             "Discover scholarships, learning support and relevant institutions.",
         },
@@ -432,7 +432,7 @@ export const translations: Record<Language, HomeCopy> = {
     mainNavigationLabel: "முக்கிய வழிசெலுத்தல்",
     nav: {
       home: "முகப்பு",
-      about: "எங்கள் அணுகுமுறை",
+      about: "எங்களைப் பற்றி",
       services: "சேவைகள்",
       accessibility: "அணுகல்தன்மை",
       signLanguage: "சைகை மொழித் தொடர்பு உதவியாளர்",
@@ -475,7 +475,7 @@ export const translations: Record<Language, HomeCopy> = {
             "அருகிலுள்ள மருத்துவமனைகளையும் அவை வழங்கும் சிகிச்சைகளையும் அறியுங்கள்.",
         },
         {
-          title: "கல்வி",
+          title: "கல்வி மற்றும் உதவித்தொகைகள்",
           description:
             "கல்வி உதவித்தொகைகள், கற்றல் ஆதரவு மற்றும் தொடர்புடைய கல்வி நிறுவனங்களைக் கண்டறியுங்கள்.",
         },

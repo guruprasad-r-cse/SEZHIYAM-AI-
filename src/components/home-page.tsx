@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
-import { translations, type Language } from "@/lib/translations";
+import { useEffect, type ReactNode } from "react";
+import Link from "next/link";
+import { useLanguage } from "@/components/site-shell";
+import { translations } from "@/lib/translations";
 import IslCommunicationAssistant from "@/components/isl-communication-assistant";
 
 type IconName =
@@ -82,86 +84,23 @@ const categoryIcons: IconName[] = [
   "charity",
 ];
 
+const categoryLinks = [
+  "/government-schemes",
+  "/healthcare",
+  "/education-scholarships",
+  "/charitable-support",
+];
+
 export default function HomePage() {
-  const [language, setLanguage] = useState<Language>("en");
+  const { language } = useLanguage();
   const copy = translations[language];
 
   useEffect(() => {
-    document.documentElement.lang = language === "ta" ? "ta" : "en";
     document.title = translations[language].pageTitle;
   }, [language]);
 
   return (
     <>
-      <a className="skip-link" href="#main-content">
-        {copy.skipToContent}
-      </a>
-
-      <header className="site-header" id="top">
-        <div className="header-inner">
-          <a aria-label={copy.brandHomeLabel} className="brand" href="#top">
-            <span aria-hidden="true" className="brand-mark">
-              <span />
-              <span />
-              <span />
-            </span>
-            <span className="brand-name">
-              SEZHIYAM<span>AI</span>
-            </span>
-          </a>
-
-          <nav aria-label={copy.mainNavigationLabel} className="main-nav">
-            <a className="nav-link active" href="#top">
-              {copy.nav.home}
-            </a>
-            <a className="nav-link" href="#about">
-              {copy.nav.about}
-            </a>
-            <a className="nav-link" href="#services">
-              {copy.nav.services}
-            </a>
-            <a className="nav-link" href="#accessibility">
-              {copy.nav.accessibility}
-            </a>
-            <a className="nav-link" href="#sign-language">
-              {copy.nav.signLanguage}
-            </a>
-          </nav>
-
-          <div className="header-actions">
-            <div
-              aria-label={copy.languageSelectorLabel}
-              className="language-switch"
-              role="group"
-            >
-              <button
-                aria-label={copy.switchToEnglish}
-                aria-pressed={language === "en"}
-                className={language === "en" ? "language-option selected" : "language-option"}
-                onClick={() => setLanguage("en")}
-                type="button"
-              >
-                EN
-              </button>
-              <span aria-hidden="true" className="language-divider" />
-              <button
-                aria-label={copy.switchToTamil}
-                aria-pressed={language === "ta"}
-                className={language === "ta" ? "language-option selected" : "language-option"}
-                onClick={() => setLanguage("ta")}
-                type="button"
-              >
-                தமிழ்
-              </button>
-            </div>
-            <a className="button button-small button-yellow" href="#services">
-              {copy.nav.getStarted}
-              <ArrowIcon />
-            </a>
-          </div>
-        </div>
-      </header>
-
       <main id="main-content">
         <section aria-labelledby="hero-title" className="hero-section" id="about">
           <div aria-hidden="true" className="hero-glow hero-glow-one" />
@@ -261,14 +200,14 @@ export default function HomePage() {
                   </div>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
-                  <a
+                  <Link
                     aria-label={`${copy.categories.exploreLabel}: ${item.title}`}
                     className="card-link"
-                    href="#how-it-works"
+                    href={categoryLinks[index]}
                   >
                     {copy.categories.exploreLabel}
                     <ArrowIcon />
-                  </a>
+                  </Link>
                 </article>
               ))}
             </div>
@@ -432,56 +371,13 @@ export default function HomePage() {
               <h2 id="feedback-title">{copy.feedback.title}</h2>
               <p>{copy.feedback.description}</p>
             </div>
-            <a className="button button-dark" href="#accessibility">
+            <Link className="button button-dark" href="/accessibility">
               {copy.feedback.action}
               <ArrowIcon />
-            </a>
+            </Link>
           </div>
         </section>
       </main>
-
-      <footer className="site-footer" id="contact">
-        <div className="page-container">
-          <div className="footer-main">
-            <div className="footer-about">
-              <a aria-label={copy.brandHomeLabel} className="brand" href="#top">
-                <span aria-hidden="true" className="brand-mark">
-                  <span />
-                  <span />
-                  <span />
-                </span>
-                <span className="brand-name">
-                  SEZHIYAM<span>AI</span>
-                </span>
-              </a>
-              <h2>{copy.footer.aboutTitle}</h2>
-              <p>{copy.footer.aboutDescription}</p>
-            </div>
-            <div className="footer-links">
-              <h2>{copy.footer.servicesTitle}</h2>
-              <a href="#services">{copy.nav.services}</a>
-              <a href="#how-it-works">{copy.how.title}</a>
-              <a href="#intelligence">{copy.intelligence.eyebrow}</a>
-            </div>
-            <div className="footer-links">
-              <h2>{copy.footer.accessibilityTitle}</h2>
-              <a href="#accessibility">{copy.nav.accessibility}</a>
-              <a href="#get-started">{copy.footer.contact}</a>
-              <a href="#privacy">{copy.footer.privacy}</a>
-            </div>
-          </div>
-          <p className="privacy-note" id="privacy">
-            {copy.footer.privacyNote}
-          </p>
-          <div className="footer-bottom">
-            <p>{copy.footer.copyright}</p>
-            <a href="#top">
-              {copy.footer.backToTop}
-              <span aria-hidden="true"> ↑</span>
-            </a>
-          </div>
-        </div>
-      </footer>
     </>
   );
 }
