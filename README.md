@@ -20,6 +20,17 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Government source registry
+
+The canonical source list is in `src/lib/government-sources.ts`. It exports the
+source categories, typed source metadata, and helpers for filtering sources by
+category or verification status.
+
+Only sources with `verificationStatus: "verified"` should be treated as
+authoritative evidence. A government-looking domain is not enough: verify the
+page content and its responsible authority. Pending sources have no verification
+date or evidence URL and must not be used as verified information.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

@@ -1,6 +1,6 @@
 export type Language = "en" | "ta";
 
-type HomeCopy = {
+export type HomeCopy = {
   pageTitle: string;
   brandHomeLabel: string;
   skipToContent: string;
@@ -13,6 +13,7 @@ type HomeCopy = {
     about: string;
     services: string;
     accessibility: string;
+    signLanguage: string;
     getStarted: string;
   };
   hero: {
@@ -53,8 +54,70 @@ type HomeCopy = {
     description: string;
     availableLabel: string;
     plannedLabel: string;
-    items: { title: string; description: string; status: "available" | "planned" }[];
+    partialLabel: string;
+    items: {
+      title: string;
+      description: string;
+      status: "available" | "partial" | "planned";
+    }[];
     note: string;
+  };
+  signLanguage: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    camera: {
+      start: string;
+      stop: string;
+      starting: string;
+      activeLabel: string;
+      inactiveLabel: string;
+      previewLabel: string;
+      inactive: string;
+      switchLabel: string;
+      fallbackName: string;
+      noOtherCameras: string;
+      permissionDenied: string;
+      noCamera: string;
+      cameraBusy: string;
+      insecure: string;
+      unavailable: string;
+      selectedCameraUnavailable: string;
+      previewError: string;
+      devicesError: string;
+      genericError: string;
+    };
+    recognition: {
+      title: string;
+      unavailable: string;
+      description: string;
+      empty: string;
+    };
+    composer: {
+      title: string;
+      label: string;
+      placeholder: string;
+      send: string;
+      notSent: string;
+      voiceStart: string;
+      voiceStop: string;
+      voiceUnavailable: string;
+      voiceError: string;
+      voicePrivacy: string;
+      listening: string;
+    };
+    response: {
+      title: string;
+      noResponse: string;
+      textMode: string;
+      signMode: string;
+      textUnavailable: string;
+      signUnavailable: string;
+    };
+    privacy: {
+      title: string;
+      description: string;
+    };
   };
   trust: {
     eyebrow: string;
@@ -96,6 +159,7 @@ export const translations: Record<Language, HomeCopy> = {
       about: "Our approach",
       services: "Services",
       accessibility: "Accessibility",
+      signLanguage: "ISL Communication Assistant",
       getStarted: "Get started",
     },
     hero: {
@@ -204,6 +268,7 @@ export const translations: Record<Language, HomeCopy> = {
         "Language and inclusive design belong at the heart of assistance, not at the edges.",
       availableLabel: "Available in this demo",
       plannedLabel: "Planned, not yet available",
+      partialLabel: "Interface available; AI features not connected",
       items: [
         {
           title: "English",
@@ -216,20 +281,95 @@ export const translations: Record<Language, HomeCopy> = {
           status: "available",
         },
         {
-          title: "Indian Sign Language",
+          title: "Indian Sign Language communication",
           description:
-            "A future accessibility feature that needs authentic ISL resources and validated technology.",
-          status: "planned",
+            "A local camera preview and text/voice input are available. Validated ISL recognition and AI responses are not connected.",
+          status: "partial",
         },
         {
           title: "Tamil and English voice assistance",
           description:
-            "Voice-based guidance is a planned feature; it is not active in this demo.",
-          status: "planned",
+            "Browser speech-to-text may be available for message entry; support and audio privacy depend on your browser.",
+          status: "partial",
         },
       ],
       note:
-        "This prototype does not provide sign-language translation or voice assistance.",
+        "The camera preview stays in this page and is not recorded or uploaded by this interface. Validated sign recognition, AI messaging and ISL responses are not connected.",
+    },
+    signLanguage: {
+      eyebrow: "Accessible communication",
+      title: "ISL Communication Assistant",
+      description:
+        "A camera preview with text and voice input. This page does not translate signs; validated ISL recognition and an AI response service are not connected yet.",
+      camera: {
+        start: "Start Camera",
+        stop: "Stop Camera",
+        starting: "Starting camera…",
+        activeLabel: "Camera on",
+        inactiveLabel: "Camera off",
+        previewLabel: "Camera preview",
+        inactive: "Camera is off. Choose Start Camera to request access.",
+        switchLabel: "Choose camera",
+        fallbackName: "Camera",
+        noOtherCameras: "No additional cameras detected.",
+        permissionDenied:
+          "Camera permission was denied. Allow access in your browser settings, then try again.",
+        noCamera:
+          "No camera was found. Connect a webcam or check your phone camera.",
+        cameraBusy:
+          "The camera is unavailable or in use by another app. Close other camera apps and try again.",
+        insecure: "Camera access requires HTTPS or localhost.",
+        unavailable: "Camera access is not supported by this browser.",
+        selectedCameraUnavailable:
+          "That camera is unavailable. Choose another camera or restart the preview.",
+        previewError: "The camera opened, but its preview could not be played.",
+        devicesError:
+          "The camera is running, but the available camera list could not be loaded.",
+        genericError:
+          "Could not start the camera. Check browser permissions and try again.",
+      },
+      recognition: {
+        title: "Recognised Text",
+        unavailable: "ISL sign recognition is not connected.",
+        description:
+          "The camera is only a local preview. This page does not interpret signs.",
+        empty:
+          "Recognised text will appear here only after a validated ISL model is integrated.",
+      },
+      composer: {
+        title: "Text and voice fallback",
+        label: "Type a message",
+        placeholder:
+          "Ask about government schemes, healthcare, education or community support…",
+        send: "Send Message",
+        notSent:
+          "Not sent: SEZHIYAM AI messaging is not connected. Your text remains on this page.",
+        voiceStart: "Speak message",
+        voiceStop: "Stop voice input",
+        voiceUnavailable:
+          "Voice input is not supported in this browser. You can type your message instead.",
+        voiceError:
+          "Voice input could not start or ended unexpectedly. Check your microphone and browser permissions.",
+        voicePrivacy:
+          "Browser speech recognition may process audio under your browser provider’s privacy policy. Review it before using voice input.",
+        listening: "Listening for speech…",
+      },
+      response: {
+        title: "AI Response",
+        noResponse:
+          "No AI service is connected, so no response has been generated.",
+        textMode: "Text response",
+        signMode: "ISL response",
+        textUnavailable:
+          "English and Tamil text replies will be available after an AI messaging service is connected.",
+        signUnavailable:
+          "ISL response generation needs a validated translation system and verified sign media or an ISL avatar.",
+      },
+      privacy: {
+        title: "Camera privacy",
+        description:
+          "Camera access is requested only after you choose Start Camera. Video is previewed in this page only; this interface does not record, upload or save it. Choose Stop Camera to release access.",
+      },
     },
     trust: {
       eyebrow: "Clarity builds confidence",
@@ -295,6 +435,7 @@ export const translations: Record<Language, HomeCopy> = {
       about: "எங்கள் அணுகுமுறை",
       services: "சேவைகள்",
       accessibility: "அணுகல்தன்மை",
+      signLanguage: "சைகை மொழித் தொடர்பு உதவியாளர்",
       getStarted: "தொடங்குங்கள்",
     },
     hero: {
@@ -405,6 +546,7 @@ export const translations: Record<Language, HomeCopy> = {
         "மொழியும் உள்ளடக்கிய வடிவமைப்பும் உதவியின் மையத்தில் இருக்க வேண்டும்; ஓரத்தில் அல்ல.",
       availableLabel: "இந்த டெமோவில் கிடைக்கிறது",
       plannedLabel: "திட்டமிடப்பட்டுள்ளது; இன்னும் கிடைக்கவில்லை",
+      partialLabel: "இடைமுகம் உள்ளது; AI வசதிகள் இணைக்கப்படவில்லை",
       items: [
         {
           title: "ஆங்கிலம்",
@@ -417,20 +559,97 @@ export const translations: Record<Language, HomeCopy> = {
           status: "available",
         },
         {
-          title: "இந்திய சைகை மொழி",
+          title: "இந்திய சைகை மொழித் தொடர்பு",
           description:
-            "உண்மையான இந்திய சைகை மொழி வளங்களும் சரிபார்க்கப்பட்ட தொழில்நுட்பமும் தேவைப்படும் எதிர்கால வசதி.",
-          status: "planned",
+            "உள்ளூர் கேமரா முன்னோட்டமும் உரை/குரல் உள்ளீடும் கிடைக்கும். சரிபார்க்கப்பட்ட சைகை அறிதலும் AI பதில்களும் இன்னும் இணைக்கப்படவில்லை.",
+          status: "partial",
         },
         {
           title: "தமிழ் மற்றும் ஆங்கிலக் குரல் உதவி",
           description:
-            "குரல் வழி உதவி திட்டமிடப்பட்டுள்ளது; இந்த டெமோவில் அது செயல்பாட்டில் இல்லை.",
-          status: "planned",
+            "செய்தியை உள்ளிட உலாவியின் குரல்-உரை வசதி கிடைக்கலாம்; ஆதரவும் ஒலி தனியுரிமையும் உலாவியைப் பொறுத்தது.",
+          status: "partial",
         },
       ],
       note:
-        "இந்த முன்னோட்டத்தில் சைகை மொழி மொழிபெயர்ப்போ குரல் உதவியோ வழங்கப்படவில்லை.",
+        "கேமரா முன்னோட்டம் இந்தப் பக்கத்திலேயே இருக்கும்; இந்த இடைமுகம் அதை பதிவு செய்யவோ பதிவேற்றவோ செய்யாது. சரிபார்க்கப்பட்ட சைகை அறிதல், AI செய்தி சேவை மற்றும் ISL பதில்கள் இன்னும் இணைக்கப்படவில்லை.",
+    },
+    signLanguage: {
+      eyebrow: "அனைவரையும் உள்ளடக்கும் தொடர்பு",
+      title: "இந்திய சைகை மொழித் தொடர்பு உதவியாளர்",
+      description:
+        "உரை மற்றும் குரல் உள்ளீட்டுடன் கேமரா முன்னோட்ட இடைமுகம். சரிபார்க்கப்பட்ட ISL அறிதலும் AI பதில் சேவையும் இணைக்கப்படும் வரை இந்தப் பக்கம் சைகைகளை மொழிபெயர்க்காது.",
+      camera: {
+        start: "கேமராவைத் தொடங்கு",
+        stop: "கேமராவை நிறுத்து",
+        starting: "கேமரா தொடங்குகிறது…",
+        activeLabel: "கேமரா இயங்குகிறது",
+        inactiveLabel: "கேமரா முடக்கப்பட்டுள்ளது",
+        previewLabel: "கேமரா முன்னோட்டம்",
+        inactive:
+          "கேமரா முடக்கப்பட்டுள்ளது. அனுமதி கோர, கேமராவைத் தொடங்கு என்பதைத் தேர்ந்தெடுக்கவும்.",
+        switchLabel: "கேமராவைத் தேர்ந்தெடுக்கவும்",
+        fallbackName: "கேமரா",
+        noOtherCameras: "கூடுதல் கேமராக்கள் எதுவும் கண்டறியப்படவில்லை.",
+        permissionDenied:
+          "கேமரா அனுமதி மறுக்கப்பட்டது. உலாவி அமைப்புகளில் அனுமதித்து மீண்டும் முயற்சிக்கவும்.",
+        noCamera:
+          "கேமரா எதுவும் இல்லை. வெப்கேமை இணைக்கவும் அல்லது கைப்பேசி கேமராவைச் சரிபார்க்கவும்.",
+        cameraBusy:
+          "கேமரா கிடைக்கவில்லை அல்லது வேறொரு செயலியில் பயன்பாட்டில் உள்ளது. மற்ற கேமரா செயலிகளை மூடிவிட்டு மீண்டும் முயற்சிக்கவும்.",
+        insecure: "கேமராவைப் பயன்படுத்த HTTPS அல்லது localhost தேவை.",
+        unavailable: "இந்த உலாவியில் கேமரா வசதி ஆதரிக்கப்படவில்லை.",
+        selectedCameraUnavailable:
+          "தேர்ந்தெடுத்த கேமரா கிடைக்கவில்லை. வேறொரு கேமராவைத் தேர்ந்தெடுக்கவும் அல்லது முன்னோட்டத்தை மீண்டும் தொடங்கவும்.",
+        previewError:
+          "கேமரா திறந்தது; ஆனால் முன்னோட்டத்தை இயக்க முடியவில்லை.",
+        devicesError:
+          "கேமரா இயங்குகிறது; கிடைக்கும் கேமராக்களின் பட்டியலை ஏற்ற முடியவில்லை.",
+        genericError:
+          "கேமராவைத் தொடங்க முடியவில்லை. உலாவி அனுமதிகளைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
+      },
+      recognition: {
+        title: "அறியப்பட்ட உரை",
+        unavailable: "இந்திய சைகை மொழி அறிதல் இணைக்கப்படவில்லை.",
+        description:
+          "கேமரா உள்ளூரில் முன்னோட்டமாக மட்டுமே காட்டப்படுகிறது. இந்தப் பக்கம் சைகைகளைப் புரிந்துகொள்ளாது.",
+        empty:
+          "சரிபார்க்கப்பட்ட ISL மாதிரி இணைக்கப்பட்ட பிறகே அறியப்பட்ட உரை இங்கே தோன்றும்.",
+      },
+      composer: {
+        title: "உரை மற்றும் குரல் மாற்று வழி",
+        label: "செய்தியைத் தட்டச்சு செய்யவும்",
+        placeholder:
+          "அரசுத் திட்டங்கள், சுகாதாரம், கல்வி அல்லது சமூக உதவி பற்றி கேளுங்கள்…",
+        send: "செய்தியை அனுப்பு",
+        notSent:
+          "அனுப்பப்படவில்லை: செழியம் AI செய்தி சேவை இணைக்கப்படவில்லை. உங்கள் உரை இந்தப் பக்கத்திலேயே இருக்கும்.",
+        voiceStart: "குரல் செய்தி",
+        voiceStop: "குரல் உள்ளீட்டை நிறுத்து",
+        voiceUnavailable:
+          "இந்த உலாவியில் குரல் உள்ளீடு ஆதரிக்கப்படவில்லை. செய்தியைத் தட்டச்சு செய்யலாம்.",
+        voiceError:
+          "குரல் உள்ளீட்டைத் தொடங்க முடியவில்லை அல்லது எதிர்பாராதவிதமாக நிறுத்தப்பட்டது. மைக்ரோஃபோன் மற்றும் உலாவி அனுமதிகளைச் சரிபார்க்கவும்.",
+        voicePrivacy:
+          "உலாவியின் குரல் அறிதல் ஒலியை உலாவி வழங்குநரின் தனியுரிமைக் கொள்கைப்படி செயலாக்கலாம். குரல் உள்ளீட்டைப் பயன்படுத்தும் முன் அதைப் பாருங்கள்.",
+        listening: "குரலைக் கேட்கிறது…",
+      },
+      response: {
+        title: "AI பதில்",
+        noResponse:
+          "AI சேவை இணைக்கப்படாததால் எந்தப் பதிலும் உருவாக்கப்படவில்லை.",
+        textMode: "உரைப் பதில்",
+        signMode: "ISL பதில்",
+        textUnavailable:
+          "AI செய்தி சேவை இணைக்கப்பட்ட பிறகே தமிழ் மற்றும் ஆங்கில உரைப் பதில்கள் கிடைக்கும்.",
+        signUnavailable:
+          "ISL பதில்களுக்கு சரிபார்க்கப்பட்ட மொழிபெயர்ப்பு அமைப்பும் சரிபார்க்கப்பட்ட சைகை ஊடகம் அல்லது ISL அவதாரமும் தேவை.",
+      },
+      privacy: {
+        title: "கேமரா தனியுரிமை",
+        description:
+          "கேமராவைத் தொடங்கு என்பதைத் தேர்ந்தெடுத்த பிறகே அனுமதி கோரப்படும். காணொளி இந்தப் பக்கத்தில் மட்டுமே முன்னோட்டமாகக் காட்டப்படும்; இந்த இடைமுகம் அதை பதிவு செய்யவோ, பதிவேற்றவோ, சேமிக்கவோ செய்யாது. அணுகலை நிறுத்த கேமராவை நிறுத்து என்பதைத் தேர்ந்தெடுக்கவும்.",
+      },
     },
     trust: {
       eyebrow: "தெளிவு நம்பிக்கையை உருவாக்கும்",

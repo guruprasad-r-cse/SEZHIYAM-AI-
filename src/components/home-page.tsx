@@ -2,8 +2,13 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { translations, type Language } from "@/lib/translations";
+import IslCommunicationAssistant from "@/components/isl-communication-assistant";
 
-type IconName = "government" | "healthcare" | "education" | "charity";
+type IconName =
+  | "government"
+  | "healthcare"
+  | "education"
+  | "charity";
 
 function Icon({ name }: { name: IconName }) {
   const iconPaths: Record<IconName, ReactNode> = {
@@ -117,6 +122,9 @@ export default function HomePage() {
             </a>
             <a className="nav-link" href="#accessibility">
               {copy.nav.accessibility}
+            </a>
+            <a className="nav-link" href="#sign-language">
+              {copy.nav.signLanguage}
             </a>
           </nav>
 
@@ -339,22 +347,33 @@ export default function HomePage() {
             </div>
             <div className="accessibility-list">
               {copy.accessibility.items.map((item) => {
-                const isAvailable = item.status === "available";
+                const statusClass =
+                  item.status === "available"
+                    ? "is-available"
+                    : item.status === "partial"
+                      ? "is-partial"
+                      : "is-planned";
                 return (
                   <article
-                    className={`accessibility-item ${isAvailable ? "is-available" : "is-planned"}`}
+                    className={`accessibility-item ${statusClass}`}
                     key={item.title}
                   >
                     <span aria-hidden="true" className="accessibility-symbol">
-                      {isAvailable ? "✓" : "○"}
+                      {item.status === "available"
+                        ? "✓"
+                        : item.status === "partial"
+                          ? "◌"
+                          : "○"}
                     </span>
                     <div className="accessibility-copy">
                       <div className="accessibility-item-heading">
                         <h3>{item.title}</h3>
                         <span className="status-label">
-                          {isAvailable
+                          {item.status === "available"
                             ? copy.accessibility.availableLabel
-                            : copy.accessibility.plannedLabel}
+                            : item.status === "partial"
+                              ? copy.accessibility.partialLabel
+                              : copy.accessibility.plannedLabel}
                         </span>
                       </div>
                       <p>{item.description}</p>
@@ -365,6 +384,11 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <IslCommunicationAssistant
+          copy={copy.signLanguage}
+          language={language}
+        />
 
         <section aria-labelledby="trust-title" className="section trust-section" id="trust">
           <div className="page-container">
